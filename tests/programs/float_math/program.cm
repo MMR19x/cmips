@@ -27,7 +27,6 @@ nl:     .asciiz "\n"
         .text
 main:
         # 1 arithmetic with a memory operand
-
         fmov    $f4, x15
         fadd    $f4, x225
         mov.s   $f12, $f4
