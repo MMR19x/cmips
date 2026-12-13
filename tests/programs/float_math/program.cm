@@ -114,8 +114,7 @@ eq_end: print_str nl
         # sin(0.5) = 0.479 -> 48
         fsin    $f4, x05
         fmul    $f4, x100
-        round.w.s $f6, $f4
-        mfc1    $t0, $f6
+        fround  $t0, $f4
         print_int $t0
         print_str nl
 
