@@ -29,416 +29,516 @@ nl:     .asciiz "\n"
 main:
         # 1 arithmetic with a memory operand
 # line 30: fmov $f4, x15
-        lwc1 $f4, x15
+        lwc1    $f4, x15
 # line 31: fadd $f4, x225
-        lwc1 $f30, x225
-        add.s $f4, $f4, $f30
+        lwc1    $f30, x225
+        add.s   $f4, $f4, $f30
         mov.s   $f12, $f4
         li      $v0, 2
         syscall
 # line 35: print_str nl
-        la $a0, nl
-        li $v0, 4
+        la    $a0, nl
+        li    $v0, 4
         syscall
 # line 36: fsub $f4, x25
-        lwc1 $f30, x25
-        sub.s $f4, $f4, $f30
+        lwc1    $f30, x25
+        sub.s   $f4, $f4, $f30
         mov.s   $f12, $f4
         li      $v0, 2
         syscall
 # line 40: print_str nl
-        la $a0, nl
-        li $v0, 4
+        la    $a0, nl
+        li    $v0, 4
         syscall
 # line 41: fmul $f4, x225
-        lwc1 $f30, x225
-        mul.s $f4, $f4, $f30
+        lwc1    $f30, x225
+        mul.s   $f4, $f4, $f30
         mov.s   $f12, $f4
         li      $v0, 2
         syscall
 # line 45: print_str nl
-        la $a0, nl
-        li $v0, 4
+        la    $a0, nl
+        li    $v0, 4
         syscall
 # line 46: fmov $f5, x75
-        lwc1 $f5, x75
+        lwc1    $f5, x75
 # line 47: fdiv $f5, x25
-        lwc1 $f30, x25
-        div.s $f5, $f5, $f30
+        lwc1    $f30, x25
+        div.s   $f5, $f5, $f30
         mov.s   $f12, $f5
         li      $v0, 2
         syscall
 # line 51: print_str nl
-        la $a0, nl
-        li $v0, 4
+        la    $a0, nl
+        li    $v0, 4
         syscall
 # line 52: fsqrt $f6, x16
-        lwc1 $f30, x16
-        sqrt.s $f6, $f30
+        lwc1    $f30, x16
+        sqrt.s  $f6, $f30
         mov.s   $f12, $f6
         li      $v0, 2
         syscall
 # line 56: print_str nl
-        la $a0, nl
-        li $v0, 4
+        la    $a0, nl
+        li    $v0, 4
         syscall
 
         # 2 memory destination: acc = 1.0 + 2.8125, then store and reload
 # line 59: fadd acc, $f4
-        lwc1 $f30, acc
-        add.s $f30, $f30, $f4
-        swc1 $f30, acc
+        lwc1    $f30, acc
+        add.s   $f30, $f30, $f4
+        swc1    $f30, acc
 # line 60: fmov $f8, acc
-        lwc1 $f8, acc
+        lwc1    $f8, acc
         mov.s   $f12, $f8
         li      $v0, 2
         syscall
 # line 64: print_str nl
-        la $a0, nl
-        li $v0, 4
+        la    $a0, nl
+        li    $v0, 4
         syscall
 # line 65: fadd $f5, x15
-        lwc1 $f30, x15
-        add.s $f5, $f5, $f30
+        lwc1    $f30, x15
+        add.s   $f5, $f5, $f30
 # line 66: fmov res, $f5
-        swc1 $f5, res
+        swc1    $f5, res
 # line 67: fmov $f9, res
-        lwc1 $f9, res
+        lwc1    $f9, res
         mov.s   $f12, $f9
         li      $v0, 2
         syscall
 # line 71: print_str nl
-        la $a0, nl
-        li $v0, 4
+        la    $a0, nl
+        li    $v0, 4
         syscall
 
         # 3 float compare and jump: 1.5 < 2.5, then 2.5 < 1.5, then 7.5 / 2.5 == 3.0
 # line 74: fmov $f4, x15
-        lwc1 $f4, x15
+        lwc1    $f4, x15
 # line 75: fmov $f5, x25
-        lwc1 $f5, x25
+        lwc1    $f5, x25
 # line 76: fjl $f4, $f5, lt_yes
-        c.lt.s $f4, $f5
-        bc1t lt_yes
+        c.lt.s  $f4, $f5
+        bc1t    lt_yes
 # line 77: print_str str_no
-        la $a0, str_no
-        li $v0, 4
+        la    $a0, str_no
+        li    $v0, 4
         syscall
 # line 78: jmp lt_end
         j lt_end
 lt_yes:
 # line 79: print_str str_yes
-        la $a0, str_yes
-        li $v0, 4
+        la    $a0, str_yes
+        li    $v0, 4
         syscall
 lt_end:
 # line 80: print_str nl
-        la $a0, nl
-        li $v0, 4
+        la    $a0, nl
+        li    $v0, 4
         syscall
 # line 81: fjl $f5, $f4, lt_bad
-        c.lt.s $f5, $f4
-        bc1t lt_bad
+        c.lt.s  $f5, $f4
+        bc1t    lt_bad
 # line 82: print_str str_ok
-        la $a0, str_ok
-        li $v0, 4
+        la    $a0, str_ok
+        li    $v0, 4
         syscall
 # line 83: jmp lt2_end
         j lt2_end
 lt_bad:
 # line 84: print_str str_no
-        la $a0, str_no
-        li $v0, 4
+        la    $a0, str_no
+        li    $v0, 4
         syscall
 lt2_end:
 # line 85: print_str nl
-        la $a0, nl
-        li $v0, 4
+        la    $a0, nl
+        li    $v0, 4
         syscall
 # line 86: fmov $f6, x75
-        lwc1 $f6, x75
+        lwc1    $f6, x75
 # line 87: fdiv $f6, x25
-        lwc1 $f30, x25
-        div.s $f6, $f6, $f30
+        lwc1    $f30, x25
+        div.s   $f6, $f6, $f30
 # line 88: fmov $f7, x3
-        lwc1 $f7, x3
+        lwc1    $f7, x3
 # line 89: fjeq $f6, $f7, eq_yes
-        c.eq.s $f6, $f7
-        bc1t eq_yes
+        c.eq.s  $f6, $f7
+        bc1t    eq_yes
 # line 90: print_str str_no
-        la $a0, str_no
-        li $v0, 4
+        la    $a0, str_no
+        li    $v0, 4
         syscall
 # line 91: jmp eq_end
         j eq_end
 eq_yes:
 # line 92: print_str str_eq
-        la $a0, str_eq
-        li $v0, 4
+        la    $a0, str_eq
+        li    $v0, 4
         syscall
 eq_end:
 # line 93: print_str nl
-        la $a0, nl
-        li $v0, 4
+        la    $a0, nl
+        li    $v0, 4
         syscall
 
-        # 4) math helpers: print round(value * 100)
+        # 4 math helpers: print round(value * 100)
         # sin(0.5) = 0.479 -> 48
 # line 97: fsin $f4, x05
-        lwc1 $f12, x05
-        addiu $sp, $sp, -4
-        sw $ra, 0($sp)
-        jal __rt_sin
-        lw $ra, 0($sp)
-        addiu $sp, $sp, 4
-        mov.s $f4, $f0
+        lwc1    $f12, x05
+        addiu   $sp, $sp, -4
+        sw      $ra, 0($sp)
+        jal     __rt_sin
+        lw      $ra, 0($sp)
+        addiu   $sp, $sp, 4
+        mov.s   $f4, $f0
 # line 98: fmul $f4, x100
-        lwc1 $f30, x100
-        mul.s $f4, $f4, $f30
-        round.w.s $f6, $f4
-        mfc1    $t0, $f6
-# line 101: print_int $t0
-        move $a0, $t0
-        li $v0, 1
+        lwc1    $f30, x100
+        mul.s   $f4, $f4, $f30
+# line 99: fround $t0, $f4
+        round.w.s $f30, $f4
+        mfc1    $t0, $f30
+# line 100: print_int $t0
+        move  $a0, $t0
+        li    $v0, 1
         syscall
-# line 102: print_str nl
-        la $a0, nl
-        li $v0, 4
+# line 101: print_str nl
+        la    $a0, nl
+        li    $v0, 4
         syscall
-        # sin(-0.5) = -0.479 -> -48
-# line 104: fsin $f4, xn05
-        lwc1 $f12, xn05
-        addiu $sp, $sp, -4
-        sw $ra, 0($sp)
-        jal __rt_sin
-        lw $ra, 0($sp)
-        addiu $sp, $sp, 4
-        mov.s $f4, $f0
-# line 105: fmul $f4, x100
-        lwc1 $f30, x100
-        mul.s $f4, $f4, $f30
-        round.w.s $f6, $f4
-        mfc1    $t0, $f6
-# line 108: print_int $t0
-        move $a0, $t0
-        li $v0, 1
+        # sin(-0.5) = -0.479 -> -48 (fround rounds negatives to nearest too)
+# line 103: fsin $f4, xn05
+        lwc1    $f12, xn05
+        addiu   $sp, $sp, -4
+        sw      $ra, 0($sp)
+        jal     __rt_sin
+        lw      $ra, 0($sp)
+        addiu   $sp, $sp, 4
+        mov.s   $f4, $f0
+# line 104: fmul $f4, x100
+        lwc1    $f30, x100
+        mul.s   $f4, $f4, $f30
+# line 105: fround $t0, $f4
+        round.w.s $f30, $f4
+        mfc1    $t0, $f30
+# line 106: print_int $t0
+        move  $a0, $t0
+        li    $v0, 1
         syscall
-# line 109: print_str nl
-        la $a0, nl
-        li $v0, 4
+# line 107: print_str nl
+        la    $a0, nl
+        li    $v0, 4
         syscall
         # cos(1.0) = 0.540 -> 54
-# line 111: fcos $f4, x1
-        lwc1 $f12, x1
-        addiu $sp, $sp, -4
-        sw $ra, 0($sp)
-        jal __rt_cos
-        lw $ra, 0($sp)
-        addiu $sp, $sp, 4
-        mov.s $f4, $f0
-# line 112: fmul $f4, x100
-        lwc1 $f30, x100
-        mul.s $f4, $f4, $f30
-        round.w.s $f6, $f4
-        mfc1    $t0, $f6
-# line 115: print_int $t0
-        move $a0, $t0
-        li $v0, 1
+# line 109: fcos $f4, x1
+        lwc1    $f12, x1
+        addiu   $sp, $sp, -4
+        sw      $ra, 0($sp)
+        jal     __rt_cos
+        lw      $ra, 0($sp)
+        addiu   $sp, $sp, 4
+        mov.s   $f4, $f0
+# line 110: fmul $f4, x100
+        lwc1    $f30, x100
+        mul.s   $f4, $f4, $f30
+# line 111: fround $t0, $f4
+        round.w.s $f30, $f4
+        mfc1    $t0, $f30
+# line 112: print_int $t0
+        move  $a0, $t0
+        li    $v0, 1
         syscall
-# line 116: print_str nl
-        la $a0, nl
-        li $v0, 4
+# line 113: print_str nl
+        la    $a0, nl
+        li    $v0, 4
         syscall
         # cos(0) = 1 -> 100
-# line 118: fcos $f4, x0
-        lwc1 $f12, x0
-        addiu $sp, $sp, -4
-        sw $ra, 0($sp)
-        jal __rt_cos
-        lw $ra, 0($sp)
-        addiu $sp, $sp, 4
-        mov.s $f4, $f0
-# line 119: fmul $f4, x100
-        lwc1 $f30, x100
-        mul.s $f4, $f4, $f30
-        round.w.s $f6, $f4
-        mfc1    $t0, $f6
-# line 122: print_int $t0
-        move $a0, $t0
-        li $v0, 1
+# line 115: fcos $f4, x0
+        lwc1    $f12, x0
+        addiu   $sp, $sp, -4
+        sw      $ra, 0($sp)
+        jal     __rt_cos
+        lw      $ra, 0($sp)
+        addiu   $sp, $sp, 4
+        mov.s   $f4, $f0
+# line 116: fmul $f4, x100
+        lwc1    $f30, x100
+        mul.s   $f4, $f4, $f30
+# line 117: fround $t0, $f4
+        round.w.s $f30, $f4
+        mfc1    $t0, $f30
+# line 118: print_int $t0
+        move  $a0, $t0
+        li    $v0, 1
         syscall
-# line 123: print_str nl
-        la $a0, nl
-        li $v0, 4
+# line 119: print_str nl
+        la    $a0, nl
+        li    $v0, 4
         syscall
         # exp(0.5) = 1.649 -> 165
-# line 125: fexp $f4, x05
-        lwc1 $f12, x05
-        addiu $sp, $sp, -4
-        sw $ra, 0($sp)
-        jal __rt_exp
-        lw $ra, 0($sp)
-        addiu $sp, $sp, 4
-        mov.s $f4, $f0
-# line 126: fmul $f4, x100
-        lwc1 $f30, x100
-        mul.s $f4, $f4, $f30
-        round.w.s $f6, $f4
-        mfc1    $t0, $f6
-# line 129: print_int $t0
-        move $a0, $t0
-        li $v0, 1
+# line 121: fexp $f4, x05
+        lwc1    $f12, x05
+        addiu   $sp, $sp, -4
+        sw      $ra, 0($sp)
+        jal     __rt_exp
+        lw      $ra, 0($sp)
+        addiu   $sp, $sp, 4
+        mov.s   $f4, $f0
+# line 122: fmul $f4, x100
+        lwc1    $f30, x100
+        mul.s   $f4, $f4, $f30
+# line 123: fround $t0, $f4
+        round.w.s $f30, $f4
+        mfc1    $t0, $f30
+# line 124: print_int $t0
+        move  $a0, $t0
+        li    $v0, 1
         syscall
-# line 130: print_str nl
-        la $a0, nl
-        li $v0, 4
+# line 125: print_str nl
+        la    $a0, nl
+        li    $v0, 4
         syscall
         # sin(0.5)^2 + cos(0.5)^2 = 1 -> 100 (also checks $f4 survives the second call)
-# line 132: fsin $f4, x05
-        lwc1 $f12, x05
-        addiu $sp, $sp, -4
-        sw $ra, 0($sp)
-        jal __rt_sin
-        lw $ra, 0($sp)
-        addiu $sp, $sp, 4
-        mov.s $f4, $f0
+# line 127: fsin $f4, x05
+        lwc1    $f12, x05
+        addiu   $sp, $sp, -4
+        sw      $ra, 0($sp)
+        jal     __rt_sin
+        lw      $ra, 0($sp)
+        addiu   $sp, $sp, 4
+        mov.s   $f4, $f0
         mul.s   $f4, $f4, $f4
-# line 134: fcos $f5, x05
-        lwc1 $f12, x05
-        addiu $sp, $sp, -4
-        sw $ra, 0($sp)
-        jal __rt_cos
-        lw $ra, 0($sp)
-        addiu $sp, $sp, 4
-        mov.s $f5, $f0
+# line 129: fcos $f5, x05
+        lwc1    $f12, x05
+        addiu   $sp, $sp, -4
+        sw      $ra, 0($sp)
+        jal     __rt_cos
+        lw      $ra, 0($sp)
+        addiu   $sp, $sp, 4
+        mov.s   $f5, $f0
         mul.s   $f5, $f5, $f5
         add.s   $f4, $f4, $f5
-# line 137: fmul $f4, x100
-        lwc1 $f30, x100
-        mul.s $f4, $f4, $f30
-        round.w.s $f6, $f4
-        mfc1    $t0, $f6
-# line 140: print_int $t0
-        move $a0, $t0
-        li $v0, 1
+# line 132: fmul $f4, x100
+        lwc1    $f30, x100
+        mul.s   $f4, $f4, $f30
+# line 133: fround $t0, $f4
+        round.w.s $f30, $f4
+        mfc1    $t0, $f30
+# line 134: print_int $t0
+        move  $a0, $t0
+        li    $v0, 1
         syscall
-# line 141: print_str nl
-        la $a0, nl
-        li $v0, 4
+# line 135: print_str nl
+        la    $a0, nl
+        li    $v0, 4
         syscall
-# line 142: exit
-        li $v0, 10
+# line 136: exit
+        li    $v0, 10
         syscall
 
 # ---- helpers ----
+# __rt_sin: sine of $f12 (radians); result in $f0.
+# 1. Subtract the nearest multiple of 2*pi, so x is in [-pi, pi].
+# 2. Above pi/2 use pi - x, below -pi/2 use -pi - x.
+# 3. sin(x) = P(x), P odd of degree 9.
+# Coefficients generated by Sollya:
+# > P = fpminimax(sin(x), [|1, 3, 5, 7, 9|], [|SG...|], [1b-30; pi/2], relative);
+# > dirtyinfnorm(P / sin(x) - 1, [1b-30; pi/2]);
+# Error: 6.17e-09 ~= 2^-27.3
+# Measured in MARS: error below 3e-7 for |x| <= 1000.
+# Changes $f0, $f12, $f30 and $t9.
 __rt_sin:
+    lui     $t9, 0x3E22             # 1/(2*pi)
+    ori     $t9, $t9, 0xF983
+    mtc1    $t9, $f30
+    mul.s   $f30, $f12, $f30
+    round.w.s $f30, $f30
+    cvt.s.w $f30, $f30              # k = round(x / (2*pi))
+    lui     $t9, 0x40C9             # 2*pi = hi + lo, hi = round(2*pi, 16, RZ)
+    ori     $t9, $t9, 0x0F00
+    mtc1    $t9, $f0
+    mul.s   $f0, $f30, $f0
+    sub.s   $f12, $f12, $f0
+    lui     $t9, 0x38DA             # lo = round(2*pi - hi, SG, RN)
+    ori     $t9, $t9, 0xA221
+    mtc1    $t9, $f0
+    mul.s   $f0, $f30, $f0
+    sub.s   $f12, $f12, $f0         # x - k*2*pi, in [-pi, pi]
+    lui     $t9, 0x3FC9             # pi/2
+    ori     $t9, $t9, 0x0FDB
+    mtc1    $t9, $f30
+    c.le.s  $f12, $f30
+    bc1t    __rt_sin_low
+    add.s   $f30, $f30, $f30
+    sub.s   $f12, $f30, $f12        # x > pi/2: pi - x
+    j       __rt_sin_poly
+__rt_sin_low:
+    neg.s   $f30, $f30
+    c.lt.s  $f12, $f30
+    bc1f    __rt_sin_poly
+    add.s   $f30, $f30, $f30
+    sub.s   $f12, $f30, $f12        # x < -pi/2: -pi - x
+__rt_sin_poly:
     addiu   $sp, $sp, -4
     swc1    $f12, 0($sp)            # save x
     mul.s   $f12, $f12, $f12        # $f12 = x^2
-
-    lui     $t9, 0x3638             # 1/362880
-    ori     $t9, $t9, 0xEF1D
+    lui     $t9, 0x362E             # x^9: 2.60610341e-06
+    ori     $t9, $t9, 0xE484
     mtc1    $t9, $f0
-
     mul.s   $f0, $f0, $f12
-    lui     $t9, 0xB950             # -1/5040
-    ori     $t9, $t9, 0x0D01
+    lui     $t9, 0xB94F             # x^7: -0.000198097783
+    ori     $t9, $t9, 0xB878
     mtc1    $t9, $f30
     add.s   $f0, $f0, $f30
-
     mul.s   $f0, $f0, $f12
-    lui     $t9, 0x3C08             # 1/120
-    ori     $t9, $t9, 0x8889
+    lui     $t9, 0x3C08             # x^5: 0.00833306927
+    ori     $t9, $t9, 0x876D
     mtc1    $t9, $f30
     add.s   $f0, $f0, $f30
-
     mul.s   $f0, $f0, $f12
-    lui     $t9, 0xBE2A             # -1/6
-    ori     $t9, $t9, 0xAAAB
+    lui     $t9, 0xBE2A             # x^3: -0.166666597
+    ori     $t9, $t9, 0xAAA6
     mtc1    $t9, $f30
     add.s   $f0, $f0, $f30
-
     mul.s   $f0, $f0, $f12
-    lui     $t9, 0x3F80             # 1.0
+    lui     $t9, 0x3F80             # x^1: 1
     mtc1    $t9, $f30
     add.s   $f0, $f0, $f30
-
-    lwc1    $f12, 0($sp)            # restore x
+    lwc1    $f12, 0($sp)
     addiu   $sp, $sp, 4
-    mul.s   $f0, $f0, $f12          # x * (...)
+    mul.s   $f0, $f0, $f12          # x * P(x^2)
     jr      $ra
 
-# __rt_cos: cosine of $f12 (radians) via 5-term Horner Taylor series
-# Input:  $f12 = x
-# Output: $f0  = cos(x)
-# Uses:   $f0, $f12, $f30, $t9
+# __rt_cos: cosine of $f12 (radians); result in $f0.
+# cos(x) = sin(pi/2 - x): the steps of __rt_sin, with x = pi/2 - x after
+# step 1. Same coefficients as __rt_sin.
+# Measured in MARS: error below 3e-7 for |x| <= 1000.
+# Changes $f0, $f12, $f30 and $t9.
 __rt_cos:
-    mul.s   $f12, $f12, $f12        # $f12 = x^2
-
-    lui     $t9, 0x37D0             # 1/40320
-    ori     $t9, $t9, 0x0D01
+    lui     $t9, 0x3E22             # 1/(2*pi)
+    ori     $t9, $t9, 0xF983
+    mtc1    $t9, $f30
+    mul.s   $f30, $f12, $f30
+    round.w.s $f30, $f30
+    cvt.s.w $f30, $f30              # k = round(x / (2*pi))
+    lui     $t9, 0x40C9             # 2*pi = hi + lo, hi = round(2*pi, 16, RZ)
+    ori     $t9, $t9, 0x0F00
     mtc1    $t9, $f0
-
+    mul.s   $f0, $f30, $f0
+    sub.s   $f12, $f12, $f0
+    lui     $t9, 0x38DA             # lo = round(2*pi - hi, SG, RN)
+    ori     $t9, $t9, 0xA221
+    mtc1    $t9, $f0
+    mul.s   $f0, $f30, $f0
+    sub.s   $f12, $f12, $f0         # x - k*2*pi, in [-pi, pi]
+    lui     $t9, 0x3FC9             # pi/2
+    ori     $t9, $t9, 0x0FDB
+    mtc1    $t9, $f30
+    sub.s   $f12, $f30, $f12        # cos(x) = sin(pi/2 - x)
+    c.le.s  $f12, $f30
+    bc1t    __rt_cos_low
+    add.s   $f30, $f30, $f30
+    sub.s   $f12, $f30, $f12        # x > pi/2: pi - x
+    j       __rt_cos_poly
+__rt_cos_low:
+    neg.s   $f30, $f30
+    c.lt.s  $f12, $f30
+    bc1f    __rt_cos_poly
+    add.s   $f30, $f30, $f30
+    sub.s   $f12, $f30, $f12        # x < -pi/2: -pi - x
+__rt_cos_poly:
+    addiu   $sp, $sp, -4
+    swc1    $f12, 0($sp)            # save x
+    mul.s   $f12, $f12, $f12        # $f12 = x^2
+    lui     $t9, 0x362E             # x^9: 2.60610341e-06
+    ori     $t9, $t9, 0xE484
+    mtc1    $t9, $f0
     mul.s   $f0, $f0, $f12
-    lui     $t9, 0xBAB6             # -1/720
-    ori     $t9, $t9, 0x0B61
+    lui     $t9, 0xB94F             # x^7: -0.000198097783
+    ori     $t9, $t9, 0xB878
     mtc1    $t9, $f30
     add.s   $f0, $f0, $f30
-
     mul.s   $f0, $f0, $f12
-    lui     $t9, 0x3D2A             # 1/24
-    ori     $t9, $t9, 0xAAAB
+    lui     $t9, 0x3C08             # x^5: 0.00833306927
+    ori     $t9, $t9, 0x876D
     mtc1    $t9, $f30
     add.s   $f0, $f0, $f30
-
     mul.s   $f0, $f0, $f12
-    lui     $t9, 0xBF00             # -1/2
+    lui     $t9, 0xBE2A             # x^3: -0.166666597
+    ori     $t9, $t9, 0xAAA6
     mtc1    $t9, $f30
     add.s   $f0, $f0, $f30
-
     mul.s   $f0, $f0, $f12
-    lui     $t9, 0x3F80             # 1.0
+    lui     $t9, 0x3F80             # x^1: 1
     mtc1    $t9, $f30
     add.s   $f0, $f0, $f30
+    lwc1    $f12, 0($sp)
+    addiu   $sp, $sp, 4
+    mul.s   $f0, $f0, $f12          # x * P(x^2)
     jr      $ra
 
-# __rt_exp: e to the power $f12 via 7-term Horner Taylor series (|x| <= 1)
-# Input:  $f12 = x
-# Output: $f0  = exp(x)
-# Uses:   $f0, $f30, $t9 ($f12 is left unchanged)
+# __rt_exp: e to the power $f12; result in $f0.
+# 1. x = k*ln2 + r with k whole and |r| <= ln2/2, so e^x = 2^k * e^r.
+# 2. e^r = P(r), P of degree 5 with P(0) = 1.
+# 3. 2^k is the float with exponent bits k + 127.
+# Coefficients generated by Sollya:
+# > P = fpminimax(exp(x), [|1, 2, 3, 4, 5|], [|SG...|], [-log(2)/2; log(2)/2], relative, 1);
+# > dirtyinfnorm(P / exp(x) - 1, [-log(2)/2; log(2)/2]);
+# Error: 9.18e-08 ~= 2^-23.4
+# Measured in MARS: relative error below 2e-7 for x in [-87, 88]
+# (the float range; outside it the result is wrong).
+# Changes $f0, $f12, $f30 and $t9.
 __rt_exp:
-    lui     $t9, 0x3AB6             # 1/720
-    ori     $t9, $t9, 0x0B61
+    lui     $t9, 0x3FB8             # 1/ln2
+    ori     $t9, $t9, 0xAA3B
+    mtc1    $t9, $f30
+    mul.s   $f30, $f12, $f30
+    round.w.s $f30, $f30
+    mfc1    $t9, $f30
+    addiu   $sp, $sp, -4
+    sw      $t9, 0($sp)             # save k
+    cvt.s.w $f30, $f30
+    lui     $t9, 0x3F31             # ln2 = hi + lo, hi = round(log(2), 16, RN)
+    ori     $t9, $t9, 0x7200
     mtc1    $t9, $f0
-
+    mul.s   $f0, $f30, $f0
+    sub.s   $f12, $f12, $f0
+    lui     $t9, 0x35BF             # lo = round(log(2) - hi, SG, RN)
+    ori     $t9, $t9, 0xBE8E
+    mtc1    $t9, $f0
+    mul.s   $f0, $f30, $f0
+    sub.s   $f12, $f12, $f0         # r = x - k*ln2
+    lui     $t9, 0x3C07             # x^5: 0.00828929059
+    ori     $t9, $t9, 0xCFCE
+    mtc1    $t9, $f0
     mul.s   $f0, $f0, $f12
-    lui     $t9, 0x3C08             # 1/120
-    ori     $t9, $t9, 0x8889
+    lui     $t9, 0x3D2B             # x^4: 0.0418978222
+    ori     $t9, $t9, 0x9D0D
     mtc1    $t9, $f30
     add.s   $f0, $f0, $f30
-
     mul.s   $f0, $f0, $f12
-    lui     $t9, 0x3D2A             # 1/24
-    ori     $t9, $t9, 0xAAAB
+    lui     $t9, 0x3E2A             # x^3: 0.166676521
+    ori     $t9, $t9, 0xAD40
     mtc1    $t9, $f30
     add.s   $f0, $f0, $f30
-
     mul.s   $f0, $f0, $f12
-    lui     $t9, 0x3E2A             # 1/6
-    ori     $t9, $t9, 0xAAAB
+    lui     $t9, 0x3EFF             # x^2: 0.499991506
+    ori     $t9, $t9, 0xFEE3
     mtc1    $t9, $f30
     add.s   $f0, $f0, $f30
-
     mul.s   $f0, $f0, $f12
-    lui     $t9, 0x3F00             # 1/2
+    lui     $t9, 0x3F7F             # x^1: 0.999999702
+    ori     $t9, $t9, 0xFFFB
     mtc1    $t9, $f30
     add.s   $f0, $f0, $f30
-
     mul.s   $f0, $f0, $f12
-    lui     $t9, 0x3F80             # 1.0
+    lui     $t9, 0x3F80             # x^0: 1
     mtc1    $t9, $f30
     add.s   $f0, $f0, $f30
-
-    mul.s   $f0, $f0, $f12
-    add.s   $f0, $f0, $f30          # + 1.0 (still in $f30)
+    lw      $t9, 0($sp)
+    addiu   $sp, $sp, 4
+    addiu   $t9, $t9, 127
+    sll     $t9, $t9, 23
+    mtc1    $t9, $f30               # 2^k
+    mul.s   $f0, $f0, $f30
     jr      $ra

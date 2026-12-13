@@ -2,7 +2,7 @@
 # Math results are printed as round(value * 100), so the output does not
 # depend on the last digits of the series.
 # Expected output: 3.75, 1.25, 2.8125, 3.0, 4.0, 3.8125, 4.5, yes, ok, equal,
-#                  48, 48, 54, 100, 165, 100 (one per line)
+#                  48, -48, 54, 100, 165, 100 (one per line)
 
         .data
 x15:    .float 1.5
@@ -96,13 +96,11 @@ eq_end: print_str nl
         # sin(0.5) = 0.479 -> 48
         fsin    $f4, x05
         fmul    $f4, x100
-        round.w.s $f6, $f4
-        mfc1    $t0, $f6
+        fround  $t0, $f4
         print_int $t0
         print_str nl
-        # -sin(-0.5) = 0.479 -> 48 (negated first, so the value is positive when rounded)
+        # sin(-0.5) = -0.479 -> -48 (fround rounds negatives to nearest too)
         fsin    $f4, xn05
-        neg.s   $f4, $f4
         fmul    $f4, x100
         fround  $t0, $f4
         print_int $t0
