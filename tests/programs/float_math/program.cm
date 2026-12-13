@@ -111,8 +111,7 @@ eq_end: print_str nl
         # cos(1.0) = 0.540 -> 54
         fcos    $f4, x1
         fmul    $f4, x100
-        round.w.s $f6, $f4
-        mfc1    $t0, $f6
+        fround  $t0, $f4
         print_int $t0
         print_str nl
         # cos(0) = 1 -> 100
