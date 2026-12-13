@@ -1,0 +1,136 @@
+# float_math: uses the floating-point CISC instructions and the math helpers.
+# Math results are printed as round(value * 100), so the output does not
+# depend on the last digits of the series.
+# Expected output: 3.75, 1.25, 2.8125, 3.0, 4.0, 3.8125, 4.5, yes, ok, equal,
+#                  48, -48, 54, 100, 165, 100 (one per line)
+
+        .data
+x15:    .float 1.5
+x225:   .float 2.25
+x25:    .float 2.5
+x75:    .float 7.5
+x16:    .float 16.0
+x3:     .float 3.0
+x0:     .float 0.0
+x1:     .float 1.0
+x05:    .float 0.5
+xn05:   .float -0.5
+x100:   .float 100.0
+acc:    .float 1.0
+res:    .float 0.0
+str_yes: .asciiz "yes"
+str_no: .asciiz "no"
+str_ok: .asciiz "ok"
+str_eq: .asciiz "equal"
+nl:     .asciiz "\n"
+
+        .text
+main:
+        # 1 arithmetic with a memory operand
+        fmov    $f4, x15
+        fadd    $f4, x225
+        mov.s   $f12, $f4
+        li      $v0, 2
+        syscall
+        print_str nl
+        fsub    $f4, x25
+        mov.s   $f12, $f4
+        li      $v0, 2
+        syscall
+        print_str nl
+        fmul    $f4, x225
+        mov.s   $f12, $f4
+        li      $v0, 2
+        syscall
+        print_str nl
+        fmov    $f5, x75
+        fdiv    $f5, x25
+        mov.s   $f12, $f5
+        li      $v0, 2
+        syscall
+        print_str nl
+        fsqrt   $f6, x16
+        mov.s   $f12, $f6
+        li      $v0, 2
+        syscall
+        print_str nl
+
+        # 2 memory destination: acc = 1.0 + 2.8125, then store and reload
+        fadd    acc, $f4
+        fmov    $f8, acc
+        mov.s   $f12, $f8
+        li      $v0, 2
+        syscall
+        print_str nl
+        fadd    $f5, x15
+        fmov    res, $f5
+        fmov    $f9, res
+        mov.s   $f12, $f9
+        li      $v0, 2
+        syscall
+        print_str nl
+
+        # 3 float compare and jump: 1.5 < 2.5, then 2.5 < 1.5, then 7.5 / 2.5 == 3.0
+        fmov    $f4, x15
+        fmov    $f5, x25
+        fjl     $f4, $f5, lt_yes
+        print_str str_no
+        jmp     lt_end
+lt_yes: print_str str_yes
+lt_end: print_str nl
+        fjl     $f5, $f4, lt_bad
+        print_str str_ok
+        jmp     lt2_end
+lt_bad: print_str str_no
+lt2_end: print_str nl
+        fmov    $f6, x75
+        fdiv    $f6, x25
+        fmov    $f7, x3
+        fjeq    $f6, $f7, eq_yes
+        print_str str_no
+        jmp     eq_end
+eq_yes: print_str str_eq
+eq_end: print_str nl
+
+        # 4 math helpers: print round(value * 100)
+        # sin(0.5) = 0.479 -> 48
+        fsin    $f4, x05
+        fmul    $f4, x100
+        fround  $t0, $f4
+        print_int $t0
+        print_str nl
+        # sin(-0.5) = -0.479 -> -48 (fround rounds negatives to nearest too)
+        fsin    $f4, xn05
+        fmul    $f4, x100
+        fround  $t0, $f4
+        print_int $t0
+        print_str nl
+        # cos(1.0) = 0.540 -> 54
+        fcos    $f4, x1
+        fmul    $f4, x100
+        fround  $t0, $f4
+        print_int $t0
+        print_str nl
+        # cos(0) = 1 -> 100
+        fcos    $f4, x0
+        fmul    $f4, x100
+        fround  $t0, $f4
+        print_int $t0
+        print_str nl
+        # exp(0.5) = 1.649 -> 165
+        fexp    $f4, x05
+        fmul    $f4, x100
+        fround  $t0, $f4
+        print_int $t0
+        print_str nl
+        # sin(0.5)^2 + cos(0.5)^2 = 1 -> 100 (also checks $f4 survives the second call)
+        fsin    $f4, x05
+        mul.s   $f4, $f4, $f4
+        fcos    $f5, x05
+        mul.s   $f5, $f5, $f5
+        add.s   $f4, $f4, $f5
+        fmul    $f4, x100
+        fround  $t0, $f4
+        print_int $t0
+        print_str nl
+        exit
