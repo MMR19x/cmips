@@ -78,3 +78,13 @@
     addiu   $sp, $sp, 4
     mov.s   %0, $f0
 .end_inst
+
+.inst fround RF                 # R = F rounded to nearest (ties to even)
+    round.w.s $f30, %1
+    mfc1    %0, $f30
+.end_inst
+
+.inst ftrunc RF                 # R = F rounded toward zero, like C's (int)
+    trunc.w.s $f30, %1
+    mfc1    %0, $f30
+.end_inst
