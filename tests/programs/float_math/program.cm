@@ -125,8 +125,7 @@ eq_end: print_str nl
         # exp(0.5) = 1.649 -> 165
         fexp    $f4, x05
         fmul    $f4, x100
-        round.w.s $f6, $f4
-        mfc1    $t0, $f6
+        fround  $t0, $f4
         print_int $t0
         print_str nl
         # sin(0.5)^2 + cos(0.5)^2 = 1 -> 100 (also checks $f4 survives the second call)
