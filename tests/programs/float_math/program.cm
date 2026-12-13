@@ -104,8 +104,7 @@ eq_end: print_str nl
         fsin    $f4, xn05
         neg.s   $f4, $f4
         fmul    $f4, x100
-        round.w.s $f6, $f4
-        mfc1    $t0, $f6
+        fround  $t0, $f4
         print_int $t0
         print_str nl
         # cos(1.0) = 0.540 -> 54
