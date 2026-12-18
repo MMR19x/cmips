@@ -44,6 +44,7 @@ extern const char *const rule_names[RULE_COUNT];
 
 /* Command line options shared by unfold and opt. */
 #define MAX_DIRS 16
+#define MAX_DEFS 32
 
 typedef struct {
     const char *include_dirs[MAX_DIRS];   /* -I in order, then the
@@ -62,6 +63,11 @@ typedef struct {
     int         listing;                  /* --listing given       */
     const char *listing_file;             /* --listing=<file>;
                                              NULL = default name   */
+    const char *target;                   /* -target=<name>, default
+                                             "mars"                */
+    int         ndefs;                    /* -D NAME=number        */
+    char        def_name[MAX_DEFS][32];
+    char        def_value[MAX_DEFS][32];
 } Options;
 
 #endif
